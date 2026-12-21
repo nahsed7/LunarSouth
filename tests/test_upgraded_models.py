@@ -61,8 +61,11 @@ tm = pd.read_csv(PROC / "terrain_metrics_all_sites.csv")
 check("80 m terrain metrics for every site", set(tm[tm["product"] == "LDEM_80S_80M"].site_id) >= {s.id for s in allsites})
 from clps_engine.rasters import product_registry as _pr
 _d20 = _pr().get("LDEM_20M")
-_gap = {s.id for s in allsites if not np.isfinite(_d20.sample_latlon(s.lat, s.lon))}
-check("20 m PGDA terrain metrics for every site outside damaged-tile gaps", set(tm[tm["product"] == "LDEM_80S_20M"].site_id) >= {s.id for s in allsites} - _gap,
+if _d20 is None:
+    print("  [SKIP] 20 m PGDA terrain check: local LDEM_20M archive not present (set CLPS_DATASETS)")
+_gap = {s.id for s in allsites if _d20 is None or not np.isfinite(_d20.sample_latlon(s.lat, s.lon))}
+if _d20 is not None:
+  check("20 m PGDA terrain metrics for every site outside damaged-tile gaps", set(tm[tm["product"] == "LDEM_80S_20M"].site_id) >= {s.id for s in allsites} - _gap,
       f"sites in 20 m damaged tiles (use 80 m/5 m): {sorted(_gap)}")
 check("NAC 3.5 m metrics for Connecting Ridge sites", set(tm[tm["product"] == "NAC_DTM_SHACKRDGE02"].site_id) == {"CR06", "CR07", "CR001"})
 check("3D scene for every site", all((PROC / "terrain3d" / f"{s.id}_scene.npz").exists() for s in allsites))

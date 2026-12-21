@@ -29,6 +29,11 @@ Free hosting on Streamlit Community Cloud: see `DEPLOY.md`.
 
 ## New in this release (see CHANGELOG.md)
 
+- **🧭 Navigator (start here):** compare landing sites and dates in one screen. It shows verdict cards in plain language,
+  a sky view of the Sun and Earth against each site's real LOLA horizon, a mission timeline, and a launch-slip heat map
+  with the best alternative dates. Every comparison can be shared as a link. Its numbers match the full M1/M2 models exactly (`tests/test_navigator.py`).
+- **Faster app:** only the open tab is computed and drawn, and the open tab is kept in the URL.
+
 - **🏆 Rank & compare points:** scan the whole 80°S cap for the best landing points with a weighted percentage score
   (sunlight, Earth view, flat ground, night length, solar power, blackouts, distance to cold traps). Verify the winners with the full
   M1–M5 models, then compare any chosen points side by side (radar, ranking, best-value highlights, CSV).
@@ -71,10 +76,13 @@ Tests:
 .venv/bin/python tests/validate_project.py       # legacy suite (team products)
 .venv/bin/python tests/test_upgraded_models.py   # upgraded M1-M5, data products, validation thresholds
 .venv/bin/python tests/test_mission_sim.py       # M5 Mission Sim payload + browser engine vs Python (needs node)
+.venv/bin/python tests/test_navigator.py         # Navigator vs full M1/M2 models
+node tools/ui_smoke.mjs http://localhost:8501   # browser click-through of every tab (needs Playwright for Node)
 ```
 
 ## Workflow in the app
 
+0. **🧭 Navigator (first tab):** pick sites, a landing date, a mission length and a slip range for a quick answer in plain language. Then open the M1–M5 tabs for the full engineering models.
 1. **Sidebar → set up the mission:**
    - Site: one of the 16 candidates (4 baseline + 12 research), or custom coordinates with a live LOLA horizon.
    - Mission start and duration.

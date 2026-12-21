@@ -218,3 +218,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Generated at run time (rebuilt from data/packed by clps_engine.data_bootstrap) and app outputs
+data/raw/lola_illum/*.IMG
+data/raw/lola_pds/*.img
+outputs/
+node_modules/
