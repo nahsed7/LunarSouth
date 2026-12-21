@@ -23,7 +23,7 @@ from pathlib import Path
 SRC = Path(__file__).resolve().parent.parent
 OUT = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else SRC.parent / "LunarSouth"
 PART = 24 * 2**20
-EXCLUDE = [".venv/*", "*/__pycache__/*", "__pycache__/*", "*.pyc", "outputs/*", "*.zip", "datakit (1).py",
+EXCLUDE = [".venv/*", ".git/*", "node_modules/*", "*/__pycache__/*", "__pycache__/*", "*.pyc", "outputs/*", "*.zip", "datakit (1).py",
            "app_v2_pre_polewide.py", "app_legacy.py", "data/discovered_sites.prev.csv", "keep_public.sh",
            "start_public.sh", "setup_named_tunnel.sh", "data/processed/polewide/grid200m.npz",
            "requirements-deploy.txt", "requirements-geo.txt", ".dockerignore", "*.tmp"]

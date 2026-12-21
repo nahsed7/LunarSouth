@@ -1,4 +1,25 @@
-# LunarSouth changelog - 2026-11-15 release
+# LunarSouth changelog - 2026-12-21 update
+
+## 🧭 Navigator (new first tab: "start here")
+1. One screen that answers the challenge question directly: compare landing sites and dates quickly, with the Sun and Earth shown against each site's real terrain horizon.
+2. Pick up to 6 sites (the 4 baseline sites by default, or a clicked map point), a planned landing date, a mission length and a slip range.
+3. Verdict cards rank the sites with a 0–100 quick-look score plus plain-language power and comms findings for planners, educators and the public.
+4. Sky view: a 360° panorama of the LOLA skyline with the Sun and Earth tracks; a time slider moves both bodies and states whether each is visible.
+5. Mission timeline strip: when each site has Sun + Earth, Sun only, Earth only or neither.
+6. Launch-slip heat map: the score for every site on every landing date in the slip range, plus the best alternative dates and each site's sensitivity to a slip; CSV download.
+7. The full comparison (sites, date, length, slip) is kept in the URL, so it can be shared as a link.
+8. Fast: one SPICE evaluation is shared by all sites (4 sites × 46 dates × 14 days in about 2 s).
+9. New `tests/test_navigator.py`: geometry identical to per-site Skyfield, and sunlit / Earth-visible % identical to the full M1 / M2 models.
+
+## Performance and layout
+10. Only the selected tab runs and renders (`st.tabs(..., bind="query-params")`). Before this, all 38 Plotly figures (8.4 MB) were sent at once and froze browsers on modest laptops; a cold start now takes about 16 s instead of 38 s.
+11. The open tab is kept in the URL (`?tab=…`), so any view can be shared or bookmarked.
+12. The engineering inputs (array, battery, thermal, DTE link) are grouped in one collapsed sidebar expander with the defaults stated.
+13. Added `.streamlit/config.toml` (dark theme matching the app). Without it, Streamlit's light header strip and low-contrast sidebar labels showed through.
+14. `tests/test_upgraded_models.py` skips the 20 m PGDA check when the optional local archive is absent, instead of crashing.
+15. `tools/ui_smoke.mjs`: a Playwright browser test that opens every tab and fails on any Streamlit exception.
+
+# 2026-11-15 release
 
 Each line is a separate, tested change. Tests: `tests/test_mission_sim.py` (sections A–E), `tests/test_upgraded_models.py`,
 `tests/validate_project.py`, plus a headless click-through of every tab, map layer, view and location mode.

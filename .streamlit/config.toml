@@ -1,0 +1,17 @@
+# Dark base theme matching the custom CSS in app.py (without it Streamlit's light chrome shows
+# through: white header strip, low-contrast sidebar labels and inputs).
+[theme]
+base = "dark"
+primaryColor = "#38d9ff"
+backgroundColor = "#04080f"
+secondaryBackgroundColor = "#0a1422"
+textColor = "#d7f6ff"
+
+[browser]
+gatherUsageStats = false
+
+[server]
+headless = true
+# Serves ./static at /app/static: the Mission Sim and M5 dashboard load plotly.min.js from there
+# (without it Streamlit answers with its own HTML page and the in-page charts fail).
+enableStaticServing = true
